@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pause City</title>
-<meta name="claude:search" content="Pause City est un petit jeu de ville en vue du dessus, dans l'esprit des premiers jeux d'action en monde ouvert. On se déplace à pied, on prend les voitures qui passent, on fait des livraisons chronométrées contre de l'argent et on sème la police. Jeu au clavier, sans son, avec une touche qui affiche un faux tableur.">
+<meta name="claude:search" content="Pause City est un petit jeu de ville en vue du dessus, dans l'esprit des premiers jeux d'action en monde ouvert. On se déplace à pied, on prend les voitures qui passent, on fait des livraisons chronométrées contre de l'argent et on sème la police. Jeu au clavier, sans son.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +49,6 @@ kbd{font:800 13px Rubik,system-ui,sans-serif;background:#2a2f37;border:1px solid
       <kbd>Espace</kbd><span>Frapper à pied, frein à main en voiture</span>
       <kbd>R</kbd><span>Kit de réparation en voiture</span>
       <kbd>Maj</kbd><span>Courir à pied</span>
-      <kbd>B</kbd><span>Écran bureau instantané</span>
       <kbd>P / Échap</kbd><span>Pause</span>
     </div>
     <button class="btn" id="go">Jouer</button>
@@ -94,33 +93,6 @@ kbd{font:800 13px Rubik,system-ui,sans-serif;background:#2a2f37;border:1px solid
     <div id="gaList"></div>
     <button class="btn ghost" id="gaClose" style="margin:14px 0 0">Sortir</button>
   </div>
-</div>
-
-<style>
-#boss{position:fixed;inset:0;background:#fff;color:#222;font:13px/1.3 "Segoe UI",Calibri,Arial,sans-serif;display:flex;flex-direction:column}
-#boss[hidden]{display:none}
-.xl-top{background:#217346;color:#fff;padding:6px 14px;font-size:12px}
-.xl-tabs{background:#217346;color:#e6f2ea;display:flex;gap:18px;padding:4px 14px 0;font-size:13px;flex-wrap:wrap}
-.xl-tabs span{padding:4px 2px}.xl-tabs .on{background:#f3f3f3;color:#217346;padding:4px 10px;border-radius:3px 3px 0 0}
-.xl-rib{background:#f3f3f3;border-bottom:1px solid #d6d6d6;padding:10px 14px;display:flex;gap:22px;color:#444;flex-wrap:wrap}
-.xl-fx{display:flex;border-bottom:1px solid #d6d6d6;font-size:12px}
-.xl-fx span{padding:4px 10px;border-right:1px solid #d6d6d6}.xl-fx span:first-child{width:70px}
-.xl-grid{flex:1;overflow:auto}
-#xt{border-collapse:collapse;white-space:nowrap}
-#xt td,#xt th{border:1px solid #e1e1e1;padding:3px 8px;height:22px}
-#xt th{background:#f3f3f3;color:#555;font-weight:400;text-align:center}
-#xt tr:nth-child(2) td{font-weight:700;background:#e2efda}
-#xt td.n{text-align:right}
-.xl-sheets{background:#f3f3f3;border-top:1px solid #d6d6d6;display:flex;gap:2px;padding:0 10px;font-size:12px}
-.xl-sheets span{padding:5px 14px}.xl-sheets .on{background:#fff;color:#217346;border-bottom:2px solid #217346}
-</style>
-<div id="boss" hidden>
-  <div class="xl-top">Enregistrement automatique &nbsp;·&nbsp; Suivi_Commandes_Transport.xlsx - Excel</div>
-  <div class="xl-tabs"><span>Fichier</span><span class="on">Accueil</span><span>Insertion</span><span>Mise en page</span><span>Formules</span><span>Données</span><span>Révision</span><span>Affichage</span></div>
-  <div class="xl-rib"><span>Coller</span><span>Calibri · 11</span><span>G I S</span><span>Fusionner et centrer</span><span>Standard</span><span>Mise en forme conditionnelle</span><span>Trier et filtrer</span></div>
-  <div class="xl-fx"><span>A1</span><span>fx</span><span>N° commande</span></div>
-  <div class="xl-grid"><table id="xt"></table></div>
-  <div class="xl-sheets"><span class="on">Commandes</span><span>Transporteurs</span><span>Tarifs</span></div>
 </div>
 
 <script>
@@ -587,7 +559,7 @@ function hud(){
     else{const s2=Math.ceil(ms.time/60);l1='Livraison · '+Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0');l2='Point bleu · '+d+' m · '+fmt(ms.reward)+' $'}}
   ctx.fillText(l1,28,24);ctx.font='500 14px Rubik,system-ui,sans-serif';ctx.fillStyle='#c9c4b8';ctx.fillText(l2,28,48);
   if(ms&&ms.st=='drop'){ctx.fillStyle='rgba(255,255,255,.15)';ctx.fillRect(28,72,bw-28,4);ctx.fillStyle=ms.time<600?'#ff6b6b':'#4cc9f0';ctx.fillRect(28,72,(bw-28)*ms.time/ms.max,4)}
-  ctx.font='500 12px Rubik,system-ui,sans-serif';ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillText('B : écran bureau · P : pause',16,ms&&ms.st=='drop'?100:86);
+  ctx.font='500 12px Rubik,system-ui,sans-serif';ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillText('P : pause',16,ms&&ms.st=='drop'?100:86);
   const m=Math.round(Math.min(170,W*.3,H*.3)),mx=14,my=H-14-m;
   ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(mx-4,my-4,m+8,m+8);ctx.imageSmoothingEnabled=false;ctx.drawImage(mm,mx,my,m,m);ctx.imageSmoothingEnabled=true;
   const f=m/WORLD;
@@ -618,9 +590,8 @@ function hud(){
 /* ---------- écrans ---------- */
 let lowAuto=true,ftAcc=0,ftN=0;
 try{const q=localStorage.getItem('pausecity.q');if(q){lowAuto=false;if(q=='low')setTimeout(()=>setLow(true))}}catch(e){}
-let state='title',paused=false,boss=false,acc=0,last=performance.now(),saveT=0;
-const $=id=>document.getElementById(id),titleEl=$('title'),pauseEl=$('pause'),bossEl=$('boss');
-const docTitle=document.title;
+let state='title',paused=false,acc=0,last=performance.now(),saveT=0;
+const $=id=>document.getElementById(id),titleEl=$('title'),pauseEl=$('pause');
 let shopOpen=false;const shopEl=$('shop'),garEl=$('garage');
 const dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
 const carIco=m=>'<svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="14" width="30" height="16" rx="4" fill="'+m.col+'" stroke="rgba(255,255,255,.35)"/><rect x="25" y="17" width="5" height="10" rx="1" fill="#1a2430"/><rect x="11" y="17" width="4" height="10" rx="1" fill="#1a2430"/></svg>';
@@ -662,45 +633,33 @@ $('shList').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 function start(){if(state!='title')return;state='play';titleEl.hidden=true;cam.x=pl.x;cam.y=pl.y;try{cv.focus()}catch(e){}}
 function gfxLabel(){$('gfx').textContent='Graphismes : '+(lowAuto?'auto ('+(low?'léger':'normal')+')':low?'léger':'normal')}
 function setLow(v){low=v;resize()}
-function setPause(v){if(state!='play'||boss)return;paused=v;pauseEl.hidden=!v;gfxLabel();$('sMoney').textContent=fmt(pl.money)+' $';$('sDel').textContent=pl.del;if(v)save();else{try{cv.focus()}catch(e){}}}
-function toggleBoss(){boss=!boss;bossEl.hidden=!boss;document.title=boss?'Suivi_Commandes_Transport.xlsx - Excel':docTitle;for(const k in keys)keys[k]=false;if(!boss){try{cv.focus()}catch(e){}}}
+function setPause(v){if(state!='play')return;paused=v;pauseEl.hidden=!v;gfxLabel();$('sMoney').textContent=fmt(pl.money)+' $';$('sDel').textContent=pl.del;if(v)save();else{try{cv.focus()}catch(e){}}}
 $('go').addEventListener('click',start);
 $('resume').addEventListener('click',()=>setPause(false));
 $('gfx').addEventListener('click',()=>{if(lowAuto){lowAuto=false;setLow(!low)}else setLow(!low);try{localStorage.setItem('pausecity.q',low?'low':'normal')}catch(e){}gfxLabel()});
 $('reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.c){pl.money=0;pl.del=0;pl.wanted=0;pl.owned=['bat'];pl.wi=0;pl.kits=0;pl.garage=[];save();b.textContent='Remettre à zéro';delete b.dataset.c;setPause(false)}else{b.dataset.c=1;b.textContent='Confirmer ?'}});
 addEventListener('keydown',e=>{
-  if(e.code=='KeyB'&&state=='play'){if(shopOpen)closeShop();toggleBoss();return}
   if(shopOpen){if(e.code=='Escape'||e.code=='KeyE'){e.preventDefault();closeShop()}return}
   if(BLOCK.has(e.code))e.preventDefault();
-  if(boss){if(e.code=='Escape')toggleBoss();return}
   if(state=='title'&&(e.code=='Enter'||e.code=='Space')){start();return}
   if(state=='play'&&(e.code=='KeyP'||e.code=='Escape')){setPause(!paused);return}
   if(paused&&e.code=='Enter'){setPause(false);return}
   keys[e.code]=true;if(!e.repeat)pressed.add(e.code)});
 addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(state=='play'&&!paused&&!boss&&!shopOpen)setPause(true)});
-
-{const cities=['Lieusaint','Melun','Évry','Créteil','Massy','Rungis','Meaux','Torcy','Corbeil','Savigny','Brie','Moissy'],
-  clients=['Atelier Morel','Clinique du Parc','Groupe Vatel','Sodexim','Pharma Est','Cabinet Durand','Lycée Jean Moulin','Hôtel Le Relais','Bati Services','Nord Logistique'],
-  carr=['Transports Martin','Messagerie Est','Affrètement Sud','Chauffeur interne'],st=['Livré','Livré','En cours','Planifié','Cotation'],R2=mulberry(77);
-  let h='<tr><th></th>'+'ABCDEFGHIJ'.split('').map(c=>'<th>'+c+'</th>').join('')+'</tr>';
-  h+='<tr><th>1</th><td>N° commande</td><td>Client</td><td>Ville</td><td>Date livraison</td><td>Palettes</td><td>Poids (kg)</td><td>Transporteur</td><td>Statut</td><td>Prix HT</td><td>Commentaire</td></tr>';
-  for(let i=0;i<40;i++){const pal=1+(R2()*6|0),day=1+(R2()*28|0);
-    h+='<tr><th>'+(i+2)+'</th><td>CMD-26'+String(4100+i*7)+'</td><td>'+clients[R2()*clients.length|0]+'</td><td>'+cities[R2()*cities.length|0]+'</td><td class="n">'+String(day).padStart(2,'0')+'/12/2026</td><td class="n">'+pal+'</td><td class="n">'+fmt(pal*(180+R2()*420))+'</td><td>'+carr[R2()*carr.length|0]+'</td><td>'+st[R2()*st.length|0]+'</td><td class="n">'+fmt(90+pal*(35+R2()*40))+',00 €</td><td></td></tr>'}
-  $('xt').innerHTML=h}
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(state=='play'&&!paused&&!shopOpen)setPause(true)});
 
 function frame(t){
   const dt=Math.min(250,t-last);last=t;
   if(state=='title'){acc+=dt;let n=0;while(acc>=1000/60&&n<4){update(false);acc-=1000/60;n++}if(n==4)acc=0;
     cam.x+=.5;cam.y+=.2;if(cam.x>WORLD-500)cam.x=500;if(cam.y>WORLD-500)cam.y=500;cam.z=1}
-  else if(!paused&&!boss&&!shopOpen){acc+=dt;let n=0;while(acc>=1000/60&&n<5&&!shopOpen){update(true);acc-=1000/60;n++}if(n==5)acc=0;
+  else if(!paused&&!shopOpen){acc+=dt;let n=0;while(acc>=1000/60&&n<5&&!shopOpen){update(true);acc-=1000/60;n++}if(n==5)acc=0;
     if((saveT+=dt)>5000){saveT=0;save()}
     if(lowAuto&&!low&&++ftN>90){ftAcc+=dt;if(ftN==330){if(ftAcc/240>21){setLow(true);msg('Mode léger activé','Pour garder le jeu fluide sur ce PC')}else lowAuto=false}}}
   else acc=0;
   render();requestAnimationFrame(frame)}
 cam.x=WORLD*.4;cam.y=WORLD*.4;
-window.__pc={pl,cars,peds,get ms(){return ms},get state(){return state},get paused(){return paused},get boss(){return boss},get shop(){return shopOpen},get low(){return low},WEAP,SHOPS,cash,GAR,MODELS};
+window.__pc={pl,cars,peds,get ms(){return ms},get state(){return state},get paused(){return paused},get shop(){return shopOpen},get low(){return low},WEAP,SHOPS,cash,GAR,MODELS};
 requestAnimationFrame(frame);
 }
 </script>
